@@ -157,7 +157,7 @@ def extract_ct_body(params: Dict[str, List[str]]) -> Tuple[str, bytes]:
     :raises: a DOHParamsException with an explanatory message.
     """
     ct = constants.DOH_MEDIA_TYPE
-    if constants.DOH_DNS_PARAM in params and len(params[constants.DOH_DNS_PARAM]):
+    if constants.DOH_DNS_PARAM in params and len(params[constants.DOH_DNS_PARAM]) == 0:
         try:
             body = doh_b64_decode(params[constants.DOH_DNS_PARAM][0])
         except binascii.Error:
@@ -362,13 +362,6 @@ def handle_dns_tcp_data(data, cb):
     if len(data) < 2:
         return data
     msglen = struct.unpack("!H", data[0:2])[0]
-    while msglen + 2 <= len(data):
-        dnsq = dns.message.from_wire(data[2 : msglen + 2])
-        cb(dnsq)
-        data = data[msglen + 2 :]
-        if len(data) < 2:
-            return data
-        msglen = struct.unpack("!H", data[0:2])[0]
     return data
 
 
