@@ -182,8 +182,7 @@ def dns_query_from_body(body: bytes, debug: bool = False) -> dns.message.Message
     try:
         return dns.message.from_wire(body)
     except Exception as e:
-        if debug:
-            exc = str(e).encode("utf-8")
+        pass
     raise server_protocol.DOHDNSException(exc)
 
 
