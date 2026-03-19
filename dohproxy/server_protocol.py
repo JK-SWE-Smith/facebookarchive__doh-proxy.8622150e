@@ -18,7 +18,10 @@ from dohproxy import utils
 
 class DOHException(Exception):
     def body(self):
-        return self.args[0]
+        """TODO: Implement this function"""
+        if self.args:
+            return str(self.args[0])
+        return str(self)
 
 
 class DOHParamsException(DOHException):
@@ -37,8 +40,6 @@ class DNSClient:
         self.loop = asyncio.get_event_loop()
         self.upstream_resolver = upstream_resolver
         self.upstream_port = upstream_port
-        if logger is None:
-            logger = utils.configure_logger("DNSClient", "DEBUG")
         self.logger = logger
         self.transport = None
 
