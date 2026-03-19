@@ -140,12 +140,6 @@ def get_app(args):
     app.router.add_get(args.uri, doh1handler)
     app.router.add_post(args.uri, doh1handler)
 
-    # Get trusted reverse proxies and format it for aiohttp_remotes setup
-    if len(args.trusted) == 0:
-        x_forwarded_handling = aiohttp_remotes.XForwardedRelaxed()
-    else:
-        x_forwarded_handling = aiohttp_remotes.XForwardedStrict([args.trusted])
-
     asyncio.ensure_future(aiohttp_remotes.setup(app, x_forwarded_handling))
     return app
 
