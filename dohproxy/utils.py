@@ -58,7 +58,25 @@ def msg2question(msg: dns.message.Message) -> str:
 def msg2flags(msg: dns.message.Message) -> str:
     """ Helper function to return flags in a message
     """
-    return "/".join(dns.flags.to_text(msg.flags).split(" "))
+    # Build a string representation of the flags
+    # QR: Query(0)/Response(1)
+    # OPCODE: Standard query(0), inverse query(1), status(2)
+    # AA: Authoritative Answer
+    # TC: Truncated
+    # RD: Recursion Desired
+    # RA: Recursion Available
+    # Z: Reserved (should be 0)
+    # RCODE: Response code
+    
+    flags_str = ""
+    flags_str += "QR=" + ("1" if msg.qr else "0")
+    flags_str += " OPCODE=" + str(msg.opcode)
+    flags_str += " AA=1" if msg.aa else " AA=0"
+    flags_str += " TC=1" if msg.tc else " TC=0"
+    flags_str += " RD=1" if msg.rd else " RD=0"
+    flags_str += " RA=1" if msg.ra else " RA=0"
+    flags_str += " RCODE=" + dns.rcode.to_text(msg.rcode())
+    return flags_str
 
 
 def sum_items(section: List[dns.rrset.RRset]) -> int:
