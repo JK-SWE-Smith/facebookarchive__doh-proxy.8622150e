@@ -325,7 +325,6 @@ def configure_logger(name="", level="DEBUG"):
     logging.basicConfig(format=log_format)
     logger = logging.getLogger(name)
     level_name = level.upper()
-    level = getattr(logging, level_name, None)
     if not isinstance(level, int):
         raise Exception("Invalid log level name : %s" % level_name)
     logger.setLevel(level)
