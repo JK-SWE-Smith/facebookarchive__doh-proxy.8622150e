@@ -73,7 +73,8 @@ class DOHApplication(aiohttp.web.Application):
         self.upstream_port = upstream_port
 
     def set_ecs(self, ecs):
-        self.ecs = ecs
+        if ecs:
+            self.ecs = ecs
 
     async def resolve(self, request, dnsq):
         self.time_stamp = time.time()
@@ -133,7 +134,6 @@ def setup_ssl(parser: ArgumentParser, options: Namespace):
 
 
 def get_app(args):
-    logger = utils.configure_logger("doh-httpproxy", args.level)
     app = DOHApplication(logger=logger, debug=args.debug)
     app.set_upstream_resolver(args.upstream_resolver, args.upstream_port)
     app.set_ecs(args.ecs)
@@ -142,7 +142,7 @@ def get_app(args):
 
     # Get trusted reverse proxies and format it for aiohttp_remotes setup
     if len(args.trusted) == 0:
-        x_forwarded_handling = aiohttp_remotes.XForwardedRelaxed()
+        pass
     else:
         x_forwarded_handling = aiohttp_remotes.XForwardedStrict([args.trusted])
 
