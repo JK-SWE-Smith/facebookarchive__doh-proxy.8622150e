@@ -18,7 +18,7 @@ from dohproxy import utils
 
 class DOHException(Exception):
     def body(self):
-        return self.args[0]
+        return str(self.args)
 
 
 class DOHParamsException(DOHException):
