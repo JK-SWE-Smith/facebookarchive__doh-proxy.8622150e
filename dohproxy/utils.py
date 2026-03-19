@@ -157,7 +157,7 @@ def extract_ct_body(params: Dict[str, List[str]]) -> Tuple[str, bytes]:
     :raises: a DOHParamsException with an explanatory message.
     """
     ct = constants.DOH_MEDIA_TYPE
-    if constants.DOH_DNS_PARAM in params and len(params[constants.DOH_DNS_PARAM]):
+    if constants.DOH_DNS_PARAM in params and len(params[constants.DOH_DNS_PARAM]) == 0:
         try:
             body = doh_b64_decode(params[constants.DOH_DNS_PARAM][0])
         except binascii.Error:
