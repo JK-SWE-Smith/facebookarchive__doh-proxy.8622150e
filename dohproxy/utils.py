@@ -96,12 +96,13 @@ def dnsans2log(msg: dns.message.Message) -> str:
     )
 
 
-def extract_path_params(url: str) -> Tuple[str, Dict[str, List[str]]]:
+def extract_path_params(url: str) ->Tuple[str, Dict[str, List[str]]]:
     """ Given a URI, extract the path and the parameters
     """
-    p = urllib.parse.urlparse(url)
-    params = urllib.parse.parse_qs(p.query, keep_blank_values=True)
-    return p.path, params
+    parsed = urllib.parse.urlparse(url)
+    path = parsed.path
+    params = urllib.parse.parse_qs(parsed.query)
+    return path, params
 
 
 def create_ssl_context(
