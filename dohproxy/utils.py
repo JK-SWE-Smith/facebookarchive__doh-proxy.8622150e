@@ -148,7 +148,7 @@ def create_custom_ssl_context(
     return sslctx
 
 
-def extract_ct_body(params: Dict[str, List[str]]) -> Tuple[str, bytes]:
+def extract_ct_body(params: Dict[str, List[str]]) ->Tuple[str, bytes]:
     """ Extract the content type and body from a list of get parameters.
     :param params: A dictionary of key/value of parameters as provided by
         urllib.parse.parse_qs
@@ -156,16 +156,25 @@ def extract_ct_body(params: Dict[str, List[str]]) -> Tuple[str, bytes]:
         body.
     :raises: a DOHParamsException with an explanatory message.
     """
-    ct = constants.DOH_MEDIA_TYPE
-    if constants.DOH_DNS_PARAM in params and len(params[constants.DOH_DNS_PARAM]):
-        try:
-            body = doh_b64_decode(params[constants.DOH_DNS_PARAM][0])
-        except binascii.Error:
-            raise server_protocol.DOHParamsException(b"Invalid Body Parameter")
-        if not body:
-            raise server_protocol.DOHParamsException(b"Missing Body")
-    else:
-        raise server_protocol.DOHParamsException(b"Missing Body Parameter")
+    # Extract content type (ct) from params
+    ct_list = params.get('ct', [])
+    if not ct_list:
+        raise server_protocol.DOHParamsException("Missing 'ct' parameter")
+    ct = ct_list[0]
+
+    # Extract body from params - try 'body' first, then constants.DOH_DNS_PARAM
+    body_list = params.get('body', params.get(constants.DOH_DNS_PARAM, []))
+    if not body_list:
+        raise server_protocol.DOHParamsException("Missing body parameter")
+    body_str = body_list[0]
+
+    # Decode body from base64
+    try:
+        body = doh_b64_decode(body_str)
+    except (binascii.Error, ValueError) as e:
+        raise server_protocol.DOHParamsException(
+            "Failed to decode body: {}".format(e)
+        )
 
     return ct, body
 
@@ -216,7 +225,7 @@ def make_url(domain, uri):
     """Utility function to return a URL ready to use from a browser or cURL....
     """
     p = urllib.parse.ParseResult(
-        scheme="https", netloc=domain, path=uri, params="", query="", fragment="",
+        scheme="https", netloc=domain, path="/" + uri, params="", query="", fragment="",
     )
     return urllib.parse.urlunparse(p)
 
