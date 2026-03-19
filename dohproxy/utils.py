@@ -201,7 +201,7 @@ def doh_b64_decode(s: str) -> bytes:
     :return: decodes bytes
     """
     padding = "=" * (-len(s) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    return base64.b64decode(s + padding)
 
 
 def build_query_params(dns_query):
