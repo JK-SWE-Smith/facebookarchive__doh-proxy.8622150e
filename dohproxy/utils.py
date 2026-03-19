@@ -359,16 +359,24 @@ def handle_dns_tcp_data(data, cb):
     :param cb: Callback to call when a full TCP DNS message is received.
     :return: Any remaining bytes not fed to the callback.
     """
-    if len(data) < 2:
-        return data
-    msglen = struct.unpack("!H", data[0:2])[0]
-    while msglen + 2 <= len(data):
-        dnsq = dns.message.from_wire(data[2 : msglen + 2])
-        cb(dnsq)
-        data = data[msglen + 2 :]
-        if len(data) < 2:
+    while len(data) >= 2:
+        # Read the length (big-endian unsigned short)
+        length = struct.unpack("!H", data[:2])[0]
+        
+        # Check if we have the full message
+        if len(data) < 2 + length:
+            # Not enough data yet, return what we have
             return data
-        msglen = struct.unpack("!H", data[0:2])[0]
+        
+        # Extract the DNS message
+        dns_message = data[2:2+length]
+        
+        # Call the callback with the DNS message bytes
+        cb(dns_message)
+        
+        # Move to the next message (if any)
+        data = data[2+length:]
+    
     return data
 
 
