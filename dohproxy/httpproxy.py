@@ -133,20 +133,12 @@ def setup_ssl(parser: ArgumentParser, options: Namespace):
 
 
 def get_app(args):
-    logger = utils.configure_logger("doh-httpproxy", args.level)
-    app = DOHApplication(logger=logger, debug=args.debug)
+    """TODO: Implement this function"""
+    app = DOHApplication(debug=args.debug)
     app.set_upstream_resolver(args.upstream_resolver, args.upstream_port)
-    app.set_ecs(args.ecs)
-    app.router.add_get(args.uri, doh1handler)
-    app.router.add_post(args.uri, doh1handler)
-
-    # Get trusted reverse proxies and format it for aiohttp_remotes setup
-    if len(args.trusted) == 0:
-        x_forwarded_handling = aiohttp_remotes.XForwardedRelaxed()
-    else:
-        x_forwarded_handling = aiohttp_remotes.XForwardedStrict([args.trusted])
-
-    asyncio.ensure_future(aiohttp_remotes.setup(app, x_forwarded_handling))
+    if hasattr(args, 'ecs') and args.ecs:
+        app.set_ecs(args.ecs)
+    app.router.add_route('*', '/{path:.*}', doh1handler)
     return app
 
 
