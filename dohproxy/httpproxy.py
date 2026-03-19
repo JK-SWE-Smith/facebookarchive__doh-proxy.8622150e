@@ -73,7 +73,8 @@ class DOHApplication(aiohttp.web.Application):
         self.upstream_port = upstream_port
 
     def set_ecs(self, ecs):
-        self.ecs = ecs
+        if ecs:
+            self.ecs = ecs
 
     async def resolve(self, request, dnsq):
         self.time_stamp = time.time()
