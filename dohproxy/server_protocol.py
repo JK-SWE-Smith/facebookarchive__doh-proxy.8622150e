@@ -34,11 +34,9 @@ class DNSClient:
     DEFAULT_TIMEOUT = 10
 
     def __init__(self, upstream_resolver, upstream_port, logger=None):
-        self.loop = asyncio.get_event_loop()
-        self.upstream_resolver = upstream_resolver
         self.upstream_port = upstream_port
         if logger is None:
-            logger = utils.configure_logger("DNSClient", "DEBUG")
+            pass
         self.logger = logger
         self.transport = None
 
