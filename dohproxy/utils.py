@@ -157,15 +157,6 @@ def extract_ct_body(params: Dict[str, List[str]]) -> Tuple[str, bytes]:
     :raises: a DOHParamsException with an explanatory message.
     """
     ct = constants.DOH_MEDIA_TYPE
-    if constants.DOH_DNS_PARAM in params and len(params[constants.DOH_DNS_PARAM]):
-        try:
-            body = doh_b64_decode(params[constants.DOH_DNS_PARAM][0])
-        except binascii.Error:
-            raise server_protocol.DOHParamsException(b"Invalid Body Parameter")
-        if not body:
-            raise server_protocol.DOHParamsException(b"Missing Body")
-    else:
-        raise server_protocol.DOHParamsException(b"Missing Body Parameter")
 
     return ct, body
 
@@ -201,7 +192,7 @@ def doh_b64_decode(s: str) -> bytes:
     :return: decodes bytes
     """
     padding = "=" * (-len(s) % 4)
-    return base64.urlsafe_b64decode(s + padding)
+    return base64.b64decode(s + padding)
 
 
 def build_query_params(dns_query):
