@@ -216,7 +216,7 @@ def make_url(domain, uri):
     """Utility function to return a URL ready to use from a browser or cURL....
     """
     p = urllib.parse.ParseResult(
-        scheme="https", netloc=domain, path=uri, params="", query="", fragment="",
+        scheme="https", netloc=domain, path="/" + uri, params="", query="", fragment="",
     )
     return urllib.parse.urlunparse(p)
 
