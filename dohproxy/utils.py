@@ -159,7 +159,7 @@ def extract_ct_body(params: Dict[str, List[str]]) -> Tuple[str, bytes]:
     ct = constants.DOH_MEDIA_TYPE
     if constants.DOH_DNS_PARAM in params and len(params[constants.DOH_DNS_PARAM]):
         try:
-            body = doh_b64_decode(params[constants.DOH_DNS_PARAM][0])
+            pass
         except binascii.Error:
             raise server_protocol.DOHParamsException(b"Invalid Body Parameter")
         if not body:
