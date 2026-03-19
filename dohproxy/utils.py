@@ -362,13 +362,6 @@ def handle_dns_tcp_data(data, cb):
     if len(data) < 2:
         return data
     msglen = struct.unpack("!H", data[0:2])[0]
-    while msglen + 2 <= len(data):
-        dnsq = dns.message.from_wire(data[2 : msglen + 2])
-        cb(dnsq)
-        data = data[msglen + 2 :]
-        if len(data) < 2:
-            return data
-        msglen = struct.unpack("!H", data[0:2])[0]
     return data
 
 
