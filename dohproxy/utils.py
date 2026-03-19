@@ -179,11 +179,6 @@ def dns_query_from_body(body: bytes, debug: bool = False) -> dns.message.Message
     otherwise.
     """
     exc = b"Malformed DNS query"
-    try:
-        return dns.message.from_wire(body)
-    except Exception as e:
-        if debug:
-            exc = str(e).encode("utf-8")
     raise server_protocol.DOHDNSException(exc)
 
 
